@@ -75,5 +75,103 @@ Usage: `EVAL!plugin.function (*varname1,*varname2,...)`
 ### More sub-rules
 Sub-rules are evaluated by plugins. The rules sub-rules described above are always included in the python-droit plugin folder. As you can write your own plugins or download plugins other people made you are able to use those rules. The name of the folder a plugin is located in specifies the name of the input sub-rule respectively the name of the output plugin.
 
+### Examples
+```
+SRTX!how are you->TEXT!I'm fine.
+TEXT!I:TEXT!am:INP*name!->TEXT!Hi :VAR!inp.name
+TEXT!calulate,calc:INP*term!->VAR!term:TEXT! = :EVAL!math.calc(*inp.term)
+TEXT!i:TEXT!like,love:TEXT!you:NOTX!dont,not->TEXT!I like you too!
+TEXT!i:INP*verb!like,love:TEXT!you:NOTX!dont,not->TEXT!I :VAR!inp.verb: you too!
+```
+
 ## Droit XML
-not documented yet
+Droit XML follows the [XML Syntax Rules](https://www.w3schools.com/xml/xml_syntax.asp). The Droit Database Script above would look like this in Droit XML:
+```xml
+<?xml version="1.0" ?>
+<droitdb>
+  <droitxml>
+    <rule>
+      <input>
+        <SRTX>
+          <item>how are you</item>
+        </SRTX>
+      </input>
+      <output>
+        <TEXT>
+          <item>I'm fine.</item>
+        </TEXT>
+      </output>
+    </rule>
+    <rule>
+      <input>
+        <TEXT>
+          <item>i</item>
+        </TEXT>
+        <TEXT>
+          <item>am</item>
+        </TEXT>
+        <INP var="name">
+          <item/>
+        </INP>
+      </input>
+      <output>
+        <TEXT>
+          <item>Hi </item>
+        </TEXT>
+        <VAR>
+          <item>inp.name</item>
+        </VAR>
+      </output>
+    </rule>
+    <rule>
+      <input>
+        <TEXT>
+          <item>calulate</item>
+          <item>calc</item>
+        </TEXT>
+        <INP var="term">
+          <item/>
+        </INP>
+      </input>
+      <output>
+        <VAR>
+          <item>term</item>
+        </VAR>
+        <TEXT>
+          <item> = </item>
+        </TEXT>
+        <EVAL>
+          <item>math.calc(*inp.term)</item>
+        </EVAL>
+      </output>
+    </rule>
+    <rule>
+      <input>
+        <TEXT>
+          <item>i</item>
+        </TEXT>
+        <TEXT>
+          <item>like</item>
+          <item>love</item>
+        </TEXT>
+        <TEXT>
+          <item>you</item>
+        </TEXT>
+        <TEXT not="true">
+          <item>dont</item>
+          <item>not</item>
+        </TEXT>
+      </input>
+      <output>
+        <TEXT>
+          <item>I like you too</item>
+        </TEXT>
+      </output>
+    </rule>
+  </droitxml>
+</droitdb>
+```
+You will now understand the disadvantages of Droit XML: it is harder to read and write. But there are also some advantages. Here are some differences between Droit XML and Droit Database Script.
+
+Droit XML doesn't have a `NOTX` sub-rule. Instead you can pass the optional parameter `not="true"` which makes the `TEXT` sub-rule act like the `NOTX` sub-rule.  
+The name of a variable isn't defined after an asterisk but as the parameter `var="varname"`.
