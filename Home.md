@@ -1,0 +1,12 @@
+## Getting started
+- [Minimal example bot](https://github.com/jaybeejs/python-droit/blob/master/sample/sample-bot.py)
+
+## Documentation
+The documentation is located in the [docs](https://github.com/jaybeejs/python-droit/tree/master/docs) folder.
+- [droit](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md)
+- [droit.loader](https://github.com/jaybeejs/python-droit/blob/master/docs/loader.md)
+- [droit.dumper](https://github.com/jaybeejs/python-droit/blob/master/docs/dumper.md)
+- [droit.models](https://github.com/jaybeejs/python-droit/blob/master/docs/models.md)
+- [droit.tools](https://github.com/jaybeejs/python-droit/blob/master/docs/tools.md)
+- [droit.io](https://github.com/jaybeejs/python-droit/blob/master/docs/io.md)
+- [droit.legacy](https://github.com/jaybeejs/python-droit/blob/master/docs/legacy.md)
