@@ -1,5 +1,6 @@
 ## Getting started
 - [Minimal example bot](https://github.com/jaybeejs/python-droit/blob/master/sample/sample-bot.py)
+- [How to create Droit Databases](https://github.com/jaybeejs/python-droit/wiki/Droit-Databases)
 
 ## Documentation
 The documentation is located in the [docs](https://github.com/jaybeejs/python-droit/tree/master/docs) folder.
