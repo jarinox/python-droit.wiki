@@ -2,6 +2,10 @@
 - [Minimal example bot](https://github.com/jaybeejs/python-droit/blob/master/sample/sample-bot.py)
 - [How to create Droit Databases](https://github.com/jaybeejs/python-droit/wiki/Droit-Databases)
 
+## Plugins
+- [Using and writing plugins](https://github.com/jaybeejs/python-droit/wiki/Plugins)
+- [Plugins folder](https://github.com/jaybeejs/python-droit/tree/master/droit/plugins)
+
 ## Documentation
 The documentation is located in the [docs](https://github.com/jaybeejs/python-droit/tree/master/docs) folder.
 - [droit](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md)
