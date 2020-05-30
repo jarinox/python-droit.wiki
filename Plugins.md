@@ -69,4 +69,27 @@ At first there is an if-statement which checks whether there is only one input s
 
 **`variables`** is a list of variables that were read in by the sub-rule. The `INP` sub-rule e.g. uses it. In this example an empty list is returned.  
 
-**`rankMod`** specifies how relevant the plugin is. Usually it is set to zero. The higher `rankMod` is the more likely a rule is to be used for output.
+**`rankMod`** specifies how relevant the plugin is. Usually it is set to zero. The higher `rankMod` is the more likely a rule is to be used for output.  
+
+## Writing an output plugin
+Output plugins work different due to the fact that their task is different. While input plugins check whether the user-input meets some conditions the output plugins produce some kind of output. This can be anything from returning some text to sending an email. We will now have a look at the `rand` plugin. It makes it possible to return one of several strings chosen randomly. 
+
+```python
+# main.py - plugins.output - rand plugin for python-droit
+import random
+
+def text(data, rpack):
+    rint = random.randint(0, len(data) - 1)
+    return data[rint]
+```
+
+Here is an example of how to use this plugin:
+```
+SRTX!whats you name->EVAL!rand.text("my name is droit","i'm droit")
+```
+
+Output plugins can contain multiple functions. Any function from `main.py` can be called using the `EVAL` sub-rule: `EVAL!plugin.function(param1,param2,...)`  
+Any function that can be called like this has the parameters `data` and `rpack` and returns a string.  
+**`data`** is a list containing all given parameters. Parameters are either a variable  or a string.  
+**`rpack`** is a [DroitResourcePackage](https://github.com/jaybeejs/python-droit/blob/master/docs/models.md#droitresourcepackage) object.  
+The string which is returned will be appended to the output string returned by [formatOut()](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md#formatoutoutputrules-variables-rpacknone).
