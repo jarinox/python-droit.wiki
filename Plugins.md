@@ -24,6 +24,7 @@ plugins
 ----- input
 ----- ----- text
 ----- ----- ----- main.py
+----- ----- ----- info.json
 ----- ----- srtx
 ----- ----- ----- main.py
 ----- ----- inp
@@ -34,7 +35,14 @@ plugins
 ```
 However you can load plugins from a plugins folder that isn't located within the [droit](https://github.com/jaybeejs/python-droit/tree/master/droit) folder by loading them using `droit.tools.loadPlugins(location='path/to/plugins/folder/')` ([view docs](https://github.com/jaybeejs/python-droit/blob/master/docs/tools.md#loadpluginslocationdroit)) and add them to a [DroitResourcePackage](https://github.com/jaybeejs/python-droit/blob/master/docs/models.md#droitresourcepackage) which has to be passed to [useRules()](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md#userulesrules-userinput-rpacknone) and [formatOut()](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md#formatoutoutputrules-variables-rpacknone) using the `rpack` parameter.  
 
-Any folder containing plugins must be called `plugins` and contain the sub-folders `input` and `output`. Each plugin has it's own folder which defines the plugins name. Each plugin folder has to contain a file called `main.py`.
+Any folder containing plugins must be called `plugins` and contain the sub-folders `input` and `output`. Each plugin has it's own folder which defines the plugins name. Each plugin folder has to contain a file called `main.py`.  
+
+Input plugins have to include an `info.json` file which defines some behavior. Example:
+
+```json
+{"name":"INP","description":"Placeholder for text to be read in","attributes":{"var":true}}
+```
+The parameter `attributes` contains all possible attributes the sub-rule supports. The value `true` tells python-droit that the attribute must exist. If it is optional you would use `false`.
 
 If you want to view some example plugins just have a look at the standard plugins that are already included with python-droit.
 
