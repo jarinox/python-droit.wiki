@@ -22,15 +22,22 @@ Usually plugins are located within the [droit/plugins/input](https://github.com/
 ```
 plugins
 ----- input
------ ----- text
+----- ----- inp
 ----- ----- ----- main.py
 ----- ----- ----- info.json
 ----- ----- srtx
 ----- ----- ----- main.py
------ ----- inp
+----- ----- ----- info.json
+----- ----- sint
 ----- ----- ----- main.py
+----- ----- ----- info.json
+----- ----- text
+----- ----- ----- main.py
+----- ----- ----- info.json
 ----- output
 ----- ----- math
+----- ----- ----- main.py
+----- ----- rand
 ----- ----- ----- main.py
 ```
 However you can load plugins from a plugins folder that isn't located within the [droit](https://github.com/jaybeejs/python-droit/tree/master/droit) folder by loading them using `droit.tools.loadPlugins(location='path/to/plugins/folder/')` ([view docs](https://github.com/jaybeejs/python-droit/blob/master/docs/tools.md#loadpluginslocationdroit)) and add them to a [DroitResourcePackage](https://github.com/jaybeejs/python-droit/blob/master/docs/models.md#droitresourcepackage) which has to be passed to [useRules()](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md#userulesrules-userinput-rpacknone) and [formatOut()](https://github.com/jaybeejs/python-droit/blob/master/docs/docs.md#formatoutoutputrules-variables-rpacknone) using the `rpack` parameter.  
