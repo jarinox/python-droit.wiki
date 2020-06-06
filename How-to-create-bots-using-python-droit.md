@@ -8,16 +8,16 @@ import droit
 rawInput = input("Write something: ")
 userinput = droit.models.DroitUserinput(rawInput)
 rules = droit.loader.parseDroitXML("path/to/database.xml")
-outRules = droit.useRules(rules, userinput)
-if(x != []):
-	variables = droit.tools.createVariables(inpVars=outRules[0][1], userinput=userinput)
-	output = droit.formatOut(outRules[0][0], variables)
-	print(output)
+hits = droit.useRules(rules, userinput)
+if(hits != []):
+    variables = droit.tools.createVariables(inpVars=hits[0].variables, userinput=userinput)
+    output = droit.formatOut(hits[0].rule.output, variables)
+    print(output)
 else:
-	print("I don't know what to answer")
+    print("I don't know what to answer")
 ```
 **How does it work?**  
-At first the user-input given as a string using the parameter `rawInput` is converted to a DroitUserinput object. After that a Droit Database is loaded into the variable `rules`. The function `useRules()` will now check which rules fit to the user-input and return a list of output sub-rules sorted by relevance. If this list is empty the bot will tell you. Otherwise the first rule will be selected. It's first sub-index contains a list of variables read in by the input sub-rules. They are used to create variables for the `formatOut()` function. Finally the `formatOut()` function runs the output sub-rules and creates an output string.  
+At first the user-input given as a string using the parameter `rawInput` is converted to a DroitUserinput object. After that a Droit Database is loaded into the variable `rules`. The function `useRules()` will now check which rules fit to the user-input and return a list of `DroitSearchHit` objects sorted by relevance. If this list is empty the bot will tell you. Otherwise the first rule will be selected. It's first sub-index contains a list of variables read in by the input sub-rules. They are used to create variables for the `formatOut()` function. Finally the `formatOut()` function runs the output sub-rules and creates an output string.  
 
 However this is not the recommended way of creating a bot. python-droit comes with a lot of features to make bots faster and more extendable.  
 
@@ -44,13 +44,13 @@ while(running):
         rawInput = rpack.io.input("Droit> ") # Get input from the currently active input/output module
         userinput = droit.models.DroitUserinput(rawInput) # Create DroitUserinput object
 
-        outRules = droit.useRules(rules, userinput, rpack=rpack) # Run userinput on database
+        hits = droit.useRules(rules, userinput, rpack=rpack) # Run userinput on database
 
-        if(len(outRules) > 0):
-            outRule = outRules[0] # Select the first (best fitting) rule
-            variables = droit.tools.createVariables(inpVars=outRule[1], userinput=userinput) #  Create a dict containig variables
+        if(len(hits) > 0):
+            hit = hits[0] # Select the first (best fitting) rule
+            variables = droit.tools.createVariables(inpVars=hit.variables, userinput=userinput) #  Create a dict containig variables
 
-            output = droit.formatOut(outRule[0], variables, rpack=rpack) #  Generate the output from using an output-rule
+            output = droit.formatOut(hit.rule.output, variables, rpack=rpack) #  Generate the output from using an output-rule
 
             rpack.io.output(output) # Output the output-text using the currently active input/output module
         else:
