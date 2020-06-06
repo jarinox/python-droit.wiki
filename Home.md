@@ -1,5 +1,6 @@
 ## Getting started
 - [Minimal example bot](https://github.com/jaybeejs/python-droit/blob/master/sample/sample-bot.py)
+- [Tutorial: How to create bots using python-droit](https://github.com/jaybeejs/python-droit/wiki/How-to-create-bots-using-python-droit)
 - [How to create Droit Databases](https://github.com/jaybeejs/python-droit/wiki/Droit-Databases)
 
 ## Plugins
