@@ -81,7 +81,7 @@ SRTX!how are you->TEXT!I'm fine.
 TEXT!I:TEXT!am:INP*name!->TEXT!Hi :VAR!inp.name
 TEXT!calulate,calc:INP*term!->VAR!term:TEXT! = :EVAL!math.calc(*inp.term)
 TEXT!i:TEXT!like,love:TEXT!you:NOTX!dont,not->TEXT!I like you too&arz;
-TEXT!i:INP*verb!like,love:TEXT!you:NOTX!dont,not->TEXT!I :VAR!inp.verb: you too&arz;
+TEXT!i:INP*verb!like,love:TEXT!you:NOTX!dont,not->TEXT!I :VAR!inp.verb:TEXT! you too&arz;
 ```
 
 ## Droit XML
