@@ -59,6 +59,10 @@ Usage: `SRTX!This is an example,another example`
 Placeholder for words that follow the last `TEXT` sub-rule. Values are optional - if given, they limit the possible words to be read in.  
 Usage: `INP*varname!` or: `INP*day!monday,tuesday,wednesday,thursday,friday`  
 
+#### SIMT
+One of the sentences given as values must be similar by a specific percentage to the user-input. This block cannot be combined with other blocks.  
+Usage: `SIMT*85!how are you,whats up` (will e.g accept "hw are you")  
+
 ### Output sub-rules
 #### TEXT
 Returns the text given as value. If you want to use exclamation marks or colons, you have to use `&arz;` and `&dpp;` instead.  
