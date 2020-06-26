@@ -1,4 +1,4 @@
-Droit is a simple library for creating bots. It offers a method for not having to create an if-statement for each question the user may ask. Using python-droit you can instead easily define complex rules that create an output from the user-input. You will need to write a Droit Database for using python-droit. Please read [How to create Droit Databases](https://github.com/jaybeejs/python-droit/wiki/Droit-Databases) before you go on with this tutorial.
+Droit is a simple library for creating bots. It offers a method for not having to create an if-statement for each question the user may ask. Using python-droit you can instead easily define complex rules that create an output from the user-input. You will need to write a Droit Database for using python-droit. Please read [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases) before you go on with this tutorial.
 
 ## Minimal bot
 The most simple bot you can create is mostly equal to the `simpleIO()` function from python-droit. Don't use such a simple bot as it won't be able to work with complex databases and plugins.
@@ -8,10 +8,11 @@ import droit
 rawInput = input("Write something: ")
 userinput = droit.models.DroitUserinput(rawInput)
 rules = droit.loader.parseDroitXML("path/to/database.xml")
-hits = droit.useRules(rules, userinput)
+rpack = droit.models.DroitResourcePackage()
+hits = droit.useRules(rules, userinput, rpack)
 if(hits != []):
     variables = droit.tools.createVariables(inpVars=hits[0].variables, userinput=userinput)
-    output = droit.formatOut(hits[0].rule.output, variables)
+    output = droit.formatOut(hits[0].rule.output, variables, rpack)
     print(output)
 else:
     print("I don't know what to answer")
@@ -22,7 +23,7 @@ At first the user-input given as a string using the parameter `rawInput` is conv
 However this is not the recommended way of creating a bot. python-droit comes with a lot of features to make bots faster and more extendable.  
 
 ## A simple bot
-Now we will have a look at a simple script that covers most features of python-droit. The following script can be found at [sample-bot.py](https://github.com/jaybeejs/python-droit/blob/master/sample/sample-bot.py).  
+Now we will have a look at a simple script that covers most features of python-droit. The following script can be found at [sample-bot.py](https://github.com/jarinox/python-droit/blob/master/sample/sample-bot.py).  
 
 ```python
 # sample-bot.py - a sample bot using python-droit
@@ -44,13 +45,13 @@ while(running):
         rawInput = rpack.io.input("Droit> ") # Get input from the currently active input/output module
         userinput = droit.models.DroitUserinput(rawInput) # Create DroitUserinput object
 
-        hits = droit.useRules(rules, userinput, rpack=rpack) # Run userinput on database
+        hits, rpack = droit.useRules(rules, userinput, rpack, rback=True) # Run userinput on database
 
         if(len(hits) > 0):
             hit = hits[0] # Select the first (best fitting) rule
             variables = droit.tools.createVariables(inpVars=hit.variables, userinput=userinput) #  Create a dict containig variables
 
-            output = droit.formatOut(hit.rule.output, variables, rpack=rpack) #  Generate the output from using an output-rule
+            output, rpack = droit.formatOut(hit.rule.output, variables, rpack, rback=True) #  Generate the output from using an output-rule
 
             rpack.io.output(output) # Output the output-text using the currently active input/output module
         else:
