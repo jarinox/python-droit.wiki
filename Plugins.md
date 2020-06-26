@@ -68,7 +68,7 @@ def block(userinput, inputRules, block, rpack):
 		if(userinput.rawInput in inputRules[0].children):
 			passRule = True
 	
-	return passRule, variables, rankMod
+	return passRule, variables, rankMod, rpack
 ```
 When running an input sub-rule the function `block()` from `main.py` at `plugins/input/nameofsubrule` will be called. The function block always takes four parameter:  
 
@@ -95,7 +95,7 @@ import random
 
 def text(data, rpack):
     rint = random.randint(0, len(data) - 1)
-    return data[rint]
+    return data[rint], rpack
 ```
 
 Here is an example of how to use this plugin:
