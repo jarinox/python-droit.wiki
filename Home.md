@@ -6,6 +6,7 @@
 ## Plugins
 - [Using and writing plugins](https://github.com/jaybeejs/python-droit/wiki/Plugins)
 - [Plugins folder](https://github.com/jaybeejs/python-droit/tree/master/droit/plugins)
+- [Custom input/output devices](https://github.com/jarinox/python-droit/wiki/Droit-IO)
 
 ## Documentation
 The documentation is located in the [docs](https://github.com/jaybeejs/python-droit/tree/master/docs) folder.
