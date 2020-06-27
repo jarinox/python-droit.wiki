@@ -6,8 +6,14 @@ Droit XML was introduced at version 1.0 whereas the Droit Database Script was us
 ## Droit XML vs Droit Database Script
 Droit Database Script is easier to write. Droit Database Script files are only about half the file size of Droit XML files. However XML is a standardized file format whereas Droit Database Script was created only for the use with Droit. Extending Droit XML is also a lot easier while adding parameters to Droit Database Script rules is very hard. The parsing algorithm has to be edited each time while XML has the opportunity of inserting parameters into a tag.
 
-**Which one should I learn?**  
-Both. They are working quite similar and if you have worked with markup languages it will be easy for you to switch from Droit Database Script to Droit XML.
+**Benchmark**  
+I tested the parsing speed of both `parseLegacy` (Droit Database Script) and `parseDroitXML` (Droit XML) with the dump.dda/dump.xml database which is created when running the `convert.py` test.  
+|      Method     | Database | File size | Duration |
+|-----------------|----------|-----------|----------|
+|  `parseLegacy`  | dump.dda | 1.2kB     | 0.341 ms |
+| `parseDroitXML` | dump.xml | 5.0kB     | 0.234 ms |
+
+The XML parsing algorithm is a lot faster because it is written in C - however the speed doesn't matter in most cases as a database is only parsed on startup and parsing is a matter of a fraction of a millisecond. For most people it's probably more important to be able to easily edit the database which is the case with Droit Database Script. If file-size doesn't matter and you have to import a database faster you can convert your database to XML for production.
 
 ## Droit Databases
 Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.
