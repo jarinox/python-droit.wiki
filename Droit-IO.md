@@ -1,4 +1,4 @@
-python-droit offers an easy way to use different kind of input/output devices. The input/output (IO) is controlled using a `DroitIO` object stored inside of a `DroitResourcePackage`. Using this object several IO modules can be loaded. Standard input/output module is `console`.
+python-droit offers an easy way to use different kind of input/output devices. The input/output (IO) is controlled using a `DroitIO` object stored inside of a `DroitResourcePackage`. Using this object several IO modules can be loaded. Standard input/output module is `console`. This functionality is currently only available if you don't install `python-droit` but just place your code in the root directory of the downloaded repository. If you installed `droit` using pip there will only be the `console` output module.
 
 ## Using DroitIO modules
 For switching to another DroitIO module you just have to insert
