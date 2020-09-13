@@ -1,7 +1,7 @@
 To build a bot using Droit you will need a database containing rules. Currently there are two types of databases supported:  
 Droit XML and Droit Database Script
 
-Droit XML was introduced at version 1.0 whereas the Droit Database Script was used in the 0.x version. They will both stay supported and are mostly compatible. python-droit comes with some tools to convert the databases from Droit Database Script to Droit XML as there is parsing as well as dumping functionality.
+Droit XML was introduced at version 1.0 whereas the Droit Database Script was used in the 0.x version. They are mostly compatible. python-droit comes with some tools to convert the databases from Droit Database Script to Droit XML as there is parsing as well as dumping functionality. Please note that Droit XML will be removed in Droit v1.1!
 
 ## Droit XML
 Droit XML was introduced with Droit v1.0 and will be removed at Droit v1.1. As XML is a standardized format python comes with a fast C parsing algorithm for XML which was faster than the Droit Database Script parsing algorithm. Due to improvements of the Droit Database Script parsing algorithm in version 1.1 parsing Droit Database Script will be much faster which means the profits of Droit XML are gone so far. Droit Database Script is a lot easier to read and write and produces much smaller files.
