@@ -3,17 +3,8 @@ Droit XML and Droit Database Script
 
 Droit XML was introduced at version 1.0 whereas the Droit Database Script was used in the 0.x version. They will both stay supported and are mostly compatible. python-droit comes with some tools to convert the databases from Droit Database Script to Droit XML as there is parsing as well as dumping functionality.
 
-## Droit XML vs Droit Database Script
-Droit Database Script is easier to write. Droit Database Script files are only about half the file size of Droit XML files. However XML is a standardized file format whereas Droit Database Script was created only for the use with Droit. Extending Droit XML is also a lot easier while adding parameters to Droit Database Script rules is very hard. The parsing algorithm has to be edited each time while XML has the opportunity of inserting parameters into a tag.
-
-**Benchmark**  
-I tested the parsing speed of both `parseLegacy` (Droit Database Script) and `parseDroitXML` (Droit XML) with the dump.dda/dump.xml database which is created when running the `convert.py` test.  
-|      Method     | Database | File size | Duration |
-|-----------------|----------|-----------|----------|
-|  `parseLegacy`  | dump.dda | 1.2kB     | 0.341 ms |
-| `parseDroitXML` | dump.xml | 5.0kB     | 0.234 ms |
-
-The XML parsing algorithm is a lot faster because it is written in C - however the speed doesn't matter in most cases as a database is only parsed on startup and parsing is a matter of a fraction of a millisecond. For most people it's probably more important to be able to easily edit the database which is the case with Droit Database Script. If file-size doesn't matter and you have to import a database faster you can convert your database to XML for production.
+## Droit XML
+Droit XML was introduced with Droit v1.0 and will be removed at Droit v1.1. As XML is a standardized format python comes with a fast C parsing algorithm for XML which was faster than the Droit Database Script parsing algorithm. Due to improvements of the Droit Database Script parsing algorithm in version 1.1 parsing Droit Database Script will be much faster which means the profits of Droit XML are gone so far. Droit Database Script is a lot easier to read and write and produces much smaller files.
 
 ## Droit Databases
 Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.
@@ -95,7 +86,7 @@ TEXT!i:INP*verb!like,love:TEXT!you:NOTX!dont,not->TEXT!I :VAR!inp.verb:TEXT! you
 ```
 
 ## Droit XML
-Droit XML follows the [XML Syntax Rules](https://www.w3schools.com/xml/xml_syntax.asp). The Droit Database Script above would look like this in Droit XML:
+Please note that Droit XML will be removed in Droit v1.1! Droit XML follows the [XML Syntax Rules](https://www.w3schools.com/xml/xml_syntax.asp). The Droit Database Script above would look like this in Droit XML:
 ```xml
 <?xml version="1.0" ?>
 <droitdb>
@@ -181,7 +172,7 @@ Droit XML follows the [XML Syntax Rules](https://www.w3schools.com/xml/xml_synta
   </droitxml>
 </droitdb>
 ```
-You will now understand the disadvantages of Droit XML: it is harder to read and write. But there are also some advantages. Here are some differences between Droit XML and Droit Database Script.
+Here are some differences between Droit XML and Droit Database Script.
 
 Droit XML doesn't have a `NOTX` sub-rule. Instead you can pass the optional parameter `not="true"` which makes the `TEXT` sub-rule act like the `NOTX` sub-rule.  
 The name of a variable isn't defined after an asterisk but as the parameter `var="varname"`.
