@@ -1,19 +1,13 @@
 ## Getting started
 - [Minimal example bot](https://github.com/jarinox/python-droit/blob/master/sample/sample-bot.py)
-- [Tutorial: How to create bots using python-droit](https://github.com/jarinox/python-droit/wiki/How-to-create-bots-using-python-droit)
+- [Introduction to Droit v1.1](https://github.com/jarinox/python-droit/wiki/Introduction-to-Droit-v1.1)
 - [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases)
 
 ## Plugins
-- [Using and writing plugins](https://github.com/jarinox/python-droit/wiki/Plugins)
 - [Plugins folder](https://github.com/jarinox/python-droit/tree/master/droit/plugins)
-- [Custom input/output devices](https://github.com/jarinox/python-droit/wiki/Droit-IO)
 
 ## Documentation
 The documentation is located in the [docs](https://github.com/jarinox/python-droit/tree/master/docs) folder.
-- [droit](https://github.com/jarinox/python-droit/blob/master/docs/docs.md)
-- [droit.loader](https://github.com/jarinox/python-droit/blob/master/docs/loader.md)
-- [droit.dumper](https://github.com/jarinox/python-droit/blob/master/docs/dumper.md)
-- [droit.models](https://github.com/jarinox/python-droit/blob/master/docs/models.md)
-- [droit.tools](https://github.com/jarinox/python-droit/blob/master/docs/tools.md)
-- [droit.io](https://github.com/jarinox/python-droit/blob/master/docs/io.md)
-- [droit.legacy](https://github.com/jarinox/python-droit/blob/master/docs/legacy.md)
+- [droit](https://github.com/jarinox/python-droit/blob/master/docs/droit.md)
+- [droit.models](https://github.com/jarinox/python-droit/blob/master/docs/droit.models.md)
+- [droit.legacy](https://github.com/jarinox/python-droit/blob/master/docs/droit.legacy.md)
