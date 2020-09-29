@@ -1,13 +1,11 @@
-To build a bot using Droit you will need a database containing rules. Currently there are two types of databases supported:  
-Droit XML and Droit Database Script
-
-Droit XML was introduced at version 1.0 whereas the Droit Database Script was used in the 0.x version. They are mostly compatible. python-droit comes with some tools to convert the databases from Droit Database Script to Droit XML as there is parsing as well as dumping functionality. Please note that Droit XML will be removed in Droit v1.1!
+To build a bot using Droit you will need a database containing rules. Currently there is only one type of databases supported:  
+Droit Database Script
 
 ## Droit XML
 Droit XML was introduced with Droit v1.0 and will be removed at Droit v1.1. As XML is a standardized format python comes with a fast C parsing algorithm for XML which was faster than the Droit Database Script parsing algorithm. Due to improvements of the Droit Database Script parsing algorithm in version 1.1 parsing Droit Database Script will be much faster which means the profits of Droit XML are gone so far. Droit Database Script is a lot easier to read and write and produces much smaller files.
 
 ## Droit Databases
-Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.
+Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. Input-sub-rules are conditions that have to be met for the rule to be used. If the condition becomes true the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.
 
 Example rule:  
 - rule
@@ -33,11 +31,12 @@ At first this looks complicated but actually it isn't. There are simple rules yo
 3. Sub-rules are separated by a colon.
 4. The name of a sub-rule and it's value are separated by an exclamation mark.
 5. The name of a sub-rule is written in uppercase letters.
-6. Values of sub-rules are written in lowercase letters - bots are not case sensitive.
-7. Value of sub-rules are comma-separated.
+6. Values of sub-rules are written in lowercase letters - bots using droit are not case sensitive.
+7. Values of sub-rules are comma-separated.
 8. When using as a value of a sub-rule, exclamation marks are represented by `&arz;` and colons by `&dpp;`
-9. Blocks that declare a variable specified the variable name after an asterisk.
-10. Lines without `->` are ignored and considered as comments
+9. Input-sub-rules can pass an argument whithin its name after an asterisk.
+10. Lines without `->` are ignored and considered as comments or properties
+11. Properties can be defined like this `@name value` - each property has to be written in a separate line
 
 ### Input sub-rules
 #### TEXT
@@ -46,7 +45,7 @@ Usage: `TEXT!word1,word2,word3`
 
 #### NOTX
 None of the words that are given as values may be included in the user-input. This is mainly used to recognize and avoid negations.  
-Usage: `NOTX!no,not`  
+Usage: `NOTX!no,not` which is identical to `TEXT*true!no,not`  
 
 #### SRTX
 One of the sentences given as values must be equal to the user-input. This block cannot be combined with other blocks.  
