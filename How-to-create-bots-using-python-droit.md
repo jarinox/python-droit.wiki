@@ -1,3 +1,7 @@
+**THIS PAGE REFERS TO A LEGACY VERSION OF DROIT**  
+There is a similar article using the latest version 1.1: [Introduction to Droit v1.1](https://github.com/jarinox/python-droit/wiki/Introduction-to-Droit-v1.1)  
+  
+
 Droit is a simple library for creating bots. It offers a method for not having to create an if-statement for each question the user may ask. Using python-droit you can instead easily define complex rules that create an output from the user-input. You will need to write a Droit Database for using python-droit. Please read [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases) before you go on with this tutorial.
 
 ## Minimal bot
