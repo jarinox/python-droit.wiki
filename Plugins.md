@@ -1,3 +1,5 @@
+**THIS PAGE REFERS TO A LEGACY VERSION OF DROIT**
+
 You can easily extends python-droit using plugins. They define custom input and output sub-rules. If you don't know what a rule or sub-rule is I recommend to read [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases) first. Here is a summary extracted from this article:
 
 >Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.  
