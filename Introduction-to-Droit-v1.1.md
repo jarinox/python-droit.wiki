@@ -1,7 +1,7 @@
-python-droit can be used to build any kind of bot. It's up to you droit to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced advanced question-to-answer rules.
+python-droit can be used to build any kind of bot. It's up to you droit to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced question-to-answer rules.
 
 ## Droit Database Script
-There is a detailed documentation of the [Droit Database Script](https://github.com/jarinox/python-droit/wiki/Droit-Databases). However I'll try to explain how it works it in short. Example:
+There is a detailed documentation of the [Droit Database Script](https://github.com/jarinox/python-droit/wiki/Droit-Databases). However I'll try to explain how it works in short. Example:
 ```
 TEXT!i:TEXT!like,love:TEXT!you:NOTX!not,dont->TEXT!I like you too...
 ```
@@ -10,15 +10,15 @@ A Droit Database using Droit Database Script consists of many rules like this. E
 2. The input string contains the word "like" or "love"
 3. The input string doesn't contain the word "not" or "dont"
 
-If the rule will be chosen to be used to produce an output string, the output-sub-rule will generate the string "I loke you too..."  
+If the rule will be chosen to be used to produce an output string, the output-sub-rule will generate the string "I like you too..."  
 
-However there are far more possibilities. Here is some more advanced example:  
+However there are far more possibilities. More advanced example:  
 ```
 TEXT!my:TEXT!name:TEXT!is:INP*name!->TEXT!Hello :VAR!inp.name
 ```
 The conditions of this rule are:  
 1. The input string contains the following words: "my", "name" and "is"
-2. The word "is" follows another word or words  
+2. The word "is" follows another word (or words)  
 
 Those other words or this other word will be stored into the variable `inp.name`. This variable can be used in output-sub-rules. The output-sub-rule `VAR` returns the value of a variable as seen in this example. If the user enters "my name is max" it will produce the output "Hello max". One more example:
 
@@ -52,7 +52,7 @@ db.loadPlugins()
 db.parseScript("path/to/database.dda")
 ```
 
-The first thing we do in every bot that uses droit is creating a database object. Then we load plugins. They can optionally be loaded from a custom folder if you aren't using the default plugins. Plugins are input-sub-rules or output-sub-rules like `TEXT`, `SIMT` or `VAR`. You can easily create your own! However, let's start with the plugins that come with droit.
+The first thing we do in every bot that uses droit is creating a database object. After that we'll have to load plugins. They can optionally be loaded from a custom folder if you aren't using the default plugins. Plugins are input-sub-rules or output-sub-rules like `TEXT`, `SIMT` or `VAR`. You can easily create your own! However, let's start with the plugins that come with droit.
 
 Now that we have parsed some rules we need some input from the user. Let's use the console:
 ```python
@@ -62,19 +62,17 @@ userinput = droit.models.DroitUserinput(rawInput)
 hits = db.useRules(userinput)
 ```
 
-What we do here is creating a `DroitUserinput` object that is required by the `useRules()` method. This `useRules()` method compares the userinput to the rules that we parsed earlier. If all conditions are met it will be appended as a `DroitSeachHit` to the list that will be returned.
+What happens here is the creation of an `DroitUserinput` object that is required by the `useRules()` method. This `useRules()` method compares the userinput to the rules that we parsed earlier. If all conditions are met it will be appended as a `DroitSeachHit` to the list that will be returned.
 
 ```python
 if(len(hits) > 0):
     hit = hits[0]
-    variables = db.createVariables(vars=hit.variables, userinput=userinput)
-    output = db.formatOut(hit.rule.output, variables)
+    output = db.formatOut(hit, userinput)
     print(output)
 else:
     print("Sorry, I don't know what to answer...")
 ```
-If there are rules that meet all conditions we will use the first because droit sorts them by relevance. The method `formatOut()` generates an output string from the output-sub-rules. We have to pass a map of variables as well as the output-sub-rules to it. The map of variables has to be created using the method `createVariables()`.  
-
+If there are rules that meet all conditions we will use the first rule because droit sorts them by relevance. The method `formatOut()` generates an output string from the output-sub-rules.
 If you are writing a bot you will most likely use a loop to repeat asking for a user-input.
 
 ## Sessions
@@ -116,7 +114,7 @@ if(user):
 ```
 
 ### Sessions and Droit Database Script
-You can use Droit Database Script to access and sessions. Example:  
+You can use Droit Database Script to access sessions. Example:  
 ```
 SESSION*isUsername!Max Mustermann:TEXT!hi->TEXT!Hi Max
 SESSION*isActive!:TEXT!hi->TEXT!Hi :EVAL!session.getUsername()
