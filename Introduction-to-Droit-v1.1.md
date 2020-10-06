@@ -1,4 +1,4 @@
-python-droit can be used to build any kind of bot. It's you task to connect it to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced advanced question-to-answer rules.
+python-droit can be used to build any kind of bot. It's up to you droit to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced advanced question-to-answer rules.
 
 ## Droit Database Script
 There is a detailed documentation of the [Droit Database Script](https://github.com/jarinox/python-droit/wiki/Droit-Databases). However I'll try to explain how it works it in short. Example:
