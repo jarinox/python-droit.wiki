@@ -110,7 +110,7 @@ if(user):
    user.id = 12345
    user.userData["customProp"] = "some data" # userData stores a map that can be filled with custom user-data
    db.sessions.setActive(user)
-   db.session.saveSession() # save sessions to json file
+   db.sessions.saveSession() # save sessions to json file
 ```
 
 ### Sessions and Droit Database Script
