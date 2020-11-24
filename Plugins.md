@@ -1,5 +1,3 @@
-**THIS PAGE REFERS TO A LEGACY VERSION OF DROIT**
-
 You can easily extends python-droit using plugins. They define custom input and output sub-rules. If you don't know what a rule or sub-rule is I recommend to read [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases) first. Here is a summary extracted from this article:
 
 >Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.  
@@ -30,19 +28,22 @@ plugins
 ----- ----- srtx
 ----- ----- ----- main.py
 ----- ----- ----- info.json
------ ----- sint
+----- ----- simt
 ----- ----- ----- main.py
 ----- ----- ----- info.json
 ----- ----- text
 ----- ----- ----- main.py
+----- ----- ----- req.py
 ----- ----- ----- info.json
 ----- output
------ ----- math
+----- ----- text
 ----- ----- ----- main.py
------ ----- rand
+----- ----- var
+----- ----- ----- main.py
+----- ----- eval.rand
 ----- ----- ----- main.py
 ```
-However you can load plugins from a plugins folder that isn't located within the [droit](https://github.com/jarinox/python-droit/tree/master/droit) folder by loading them using `droit.tools.loadPlugins(location='path/to/plugins/folder/')` ([view docs](https://github.com/jarinox/python-droit/blob/master/docs/tools.md#loadpluginslocationdroit)) and add them to a [DroitResourcePackage](https://github.com/jarinox/python-droit/blob/master/docs/models.md#droitresourcepackage) which has to be passed to [useRules()](https://github.com/jarinox/python-droit/blob/master/docs/docs.md#userulesrules-userinput-rpacknone) and [formatOut()](https://github.com/jarinox/python-droit/blob/master/docs/docs.md#formatoutoutputrules-variables-rpacknone) using the `rpack` parameter.  
+You can load plugins from any folder by using the `db.loadPlugins(location='path/to/plugins/folder/')`.
 
 Any folder containing plugins must be called `plugins` and contain the sub-folders `input` and `output`. Each plugin has it's own folder which defines the plugins name. Each plugin folder has to contain a file called `main.py`.  
 
@@ -61,23 +62,25 @@ Let's have a look at the `SRTX` input plugin. The `SRTX` sub-rule checks whether
 ```python
 # main.py - plugins.input - SRTX plugin for python-droit
 
-def block(userinput, inputRules, block, rpack):
+def block(userinput, iN, block, db):
 	passRule = False
 	variables = []
-	rankMod = 0
+	rankMod = 2
+
+	inputRules = db.rules[iN].input
 
 	if(len(inputRules) == 1 and inputRules[0].tag == block):
-		if(userinput.rawInput in inputRules[0].children):
+		if(userinput.simpleInput in inputRules[0].children):
 			passRule = True
 	
-	return passRule, variables, rankMod, rpack
+	return passRule, variables, rankMod, db
 ```
 When running an input sub-rule the function `block()` from `main.py` at `plugins/input/nameofsubrule` will be called. The function block always takes four parameter:  
 
 - userinput (a [DroitUserinput](https://github.com/jarinox/python-droit/blob/master/docs/models.md#droituserinputrawinput) object)
-- inputRules (a list of [DroitRuleInOut](https://github.com/jarinox/python-droit/blob/master/docs/models.md#droitruleinouttag-attrib-children-mode) input rules)
+- ruleIndex (index of currently active rule in `db.rules`)
 - block (the name of this block)
-- rpack (a [DroitResourcePackage](https://github.com/jarinox/python-droit/blob/master/docs/models.md#droitresourcepackage) object)
+- db (a [droit.Database](https://github.com/jarinox/python-droit/blob/master/docs/droit.md#droitdatabase) object)
 
 **How does this plugin work?**  
 At first there is an if-statement which checks whether there is only one input sub-rule in the current rule and whether this sub-rule is `SRTX`. In the second if-statement it checks whether the raw user-input is included in the values of the sub-rule. If so the variable `passRule` is set to `True`.  
@@ -89,15 +92,15 @@ At first there is an if-statement which checks whether there is only one input s
 **`rankMod`** specifies how relevant the plugin is. Usually it is set to zero. The higher `rankMod` is the more likely a rule is to be used for output.  
 
 ## Writing an output plugin
-Output plugins work different due to the fact that their task is different. While input plugins check whether the user-input meets some conditions the output plugins produce some kind of output. This can be anything from returning some text to sending an email. We will now have a look at the `rand` plugin. It makes it possible to return one of several strings chosen randomly. 
+Output plugins work different due to the fact that their task is different. There are two types of output-plugins. While input plugins check whether the user-input meets some conditions the output plugins produce some kind of output. This can be anything from returning some text to sending an email. We will now have a look at the `rand` plugin. It makes it possible to return one of several strings chosen randomly. 
 
 ```python
-# main.py - plugins.output - rand plugin for python-droit
+# main.py - plugins.output - eval.rand plugin for python-droit
 import random
 
-def text(data, rpack):
+def text(data, db):
     rint = random.randint(0, len(data) - 1)
-    return data[rint], rpack
+    return data[rint], db
 ```
 
 Here is an example of how to use this plugin:
@@ -106,7 +109,7 @@ SRTX!whats you name->EVAL!rand.text("my name is droit","i'm droit")
 ```
 
 Output plugins can contain multiple functions. Any function from `main.py` can be called using the `EVAL` sub-rule: `EVAL!plugin.function(param1,param2,...)`  
-Any function that can be called like this has the parameters `data` and `rpack` and returns a string.  
+Any function that can be called like this has the parameters `data` and `db` and returns a string.  
 **`data`** is a list containing all given parameters. Parameters are either a variable  or a string.  
-**`rpack`** is a [DroitResourcePackage](https://github.com/jarinox/python-droit/blob/master/docs/models.md#droitresourcepackage) object.  
-The string which is returned will be appended to the output string returned by [formatOut()](https://github.com/jarinox/python-droit/blob/master/docs/docs.md#formatoutoutputrules-variables-rpacknone).
+**`db`** is a [droit.Database](https://github.com/jarinox/python-droit/blob/master/docs/droit.md#droitdatabase) object.  
+The string which is returned will be appended to the output string returned by `formatOut()`.
