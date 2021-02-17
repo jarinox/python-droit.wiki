@@ -1,20 +1,8 @@
-You can easily extends python-droit using plugins. They define custom input and output sub-rules. If you don't know what a rule or sub-rule is I recommend to read [How to create Droit Databases](https://github.com/jarinox/python-droit/wiki/Droit-Databases) first. Here is a summary extracted from this article:
+You can easily extends python-droit using plugins. They define custom input and output sub-rules. If you don't know what a rule or sub-rule is I recommend to read the [Introduction to Droit v1.1](https://github.com/jarinox/python-droit/wiki/Introduction-to-Droit-v1.1) first.
 
->Droit XML and Droit Database Script are Droit Databases. They contain a list of "rules". Each rule has input sub-rules and output sub-rules. The input sub-rules determine what user-inputs the rule fits to. If a user-input fits to the input sub-rules the rule will be selected by python-droit. Usually the best fitting rule will be use for the output. Therefore the output sub-rules of this rule will be evaluated.  
 
-Example rule:
->- rule
->   - input sub-rules
->     - If the user-input contains "i"
->     - If the user-input contains "am"
->     - And there is a another word which has to be read in as variable "name"
->   - output sub-rules
->     - return the text "hi "
->     - and append the variable "name"
-
-What's the job of a plugin?
-
->Sub-rules are evaluated by plugins. [Some standard plugins] are always included in the python-droit plugin folder. As you can write your own plugins or download plugins other people made you are able to [extend the sub-rules]. The name of the folder a plugin is located in specifies the name of the input sub-rule respectively the name of the output plugin.
+## What's the job of a plugin?
+Sub-rules are evaluated by plugins. [Some standard plugins] are always included in the python-droit plugin folder. As you can write your own plugins or download plugins other people made you are able to [extend the sub-rules]. The name of the folder a plugin is located in specifies the name of the input sub-rule respectively the name of the output plugin.
 
 ## Where are plugins located?
 Usually plugins are located within the [droit/plugins/input](https://github.com/jarinox/python-droit/tree/master/droit/plugins/input) or [droit/plugins/output](https://github.com/jarinox/python-droit/tree/master/droit/plugins/output) folder. The folder structure looks like this:
@@ -50,11 +38,11 @@ Any folder containing plugins must be called `plugins` and contain the sub-folde
 Input plugins have to include an `info.json` file which defines some behavior. Example:
 
 ```json
-{"name":"INP","description":"Placeholder for text to be read in","attributes":{"var":true}}
+{"name":"INP","description":"Stores a word or multiple words into a variable","attributes":{"var":true}}
 ```
-The parameter `attributes` contains all possible attributes the sub-rule supports. The value `true` tells python-droit that the attribute must exist. If it is optional you would use `false`.
+The parameter `attributes` contains all possible attributes the sub-rule supports. The value `true` tells python-droit that the attribute has to exist. If it is optional you would use `false`.
 
-If you want to view some example plugins just have a look at the standard plugins that are already included with python-droit.
+If you want to read the code of some example plugins just have a look at the standard plugins that come with python-droit.
 
 ## Writing an input plugin
 Let's have a look at the `SRTX` input plugin. The `SRTX` sub-rule checks whether one of the given values is equal to the user-input.
