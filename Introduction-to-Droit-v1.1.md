@@ -1,4 +1,4 @@
-python-droit can be used to build any kind of bot. It's up to you droit to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced question-to-answer rules.
+python-droit can be used to build any kind of bot. It's up to you to connect droit to some sort of input and output which could be just the console, a graphical user-interface, a telegram bot or a text-to-speech engine. python-droit will be the base of your bot which generates a text-output from a text-input. Instead of hardcoding question-to-answer conditions you can use this library. It uses the Droit Database Script to simply create advanced question-to-answer rules.
 
 ## Droit Database Script
 There is a detailed documentation of the [Droit Database Script](https://github.com/jarinox/python-droit/wiki/Droit-Databases). However I'll try to explain how it works in short. Example:
@@ -10,7 +10,7 @@ A Droit Database using Droit Database Script consists of many rules like this. E
 2. The input string contains the word "like" or "love"
 3. The input string doesn't contain the word "not" or "dont"
 
-If the rule will be chosen to be used to produce an output string, the output-sub-rule will generate the string "I like you too..."  
+If the rule will be chosen to be used to produce an output string, the output-sub-rule will generate the string "I like you too...".  
 
 However there are far more possibilities. More advanced example:  
 ```
@@ -41,7 +41,7 @@ Output:
 This example uses sessions. They are used to make it possible to use one instance of droit for multiple users. The best way to learn more about Droit Database Script is to look at these [examples](https://github.com/jarinox/python-droit/blob/master/sample/german-sample.dda) or to read the documentation of [Droit Database Script](https://github.com/jarinox/python-droit/wiki/Droit-Databases). Please note that droit is not case sensitive. This makes it a lot easier to define rules.
 
 ## Let's start coding
-python-droit is can parse and use Droit Database Script files. If you don't want to create your own databases you can start with some default databases stored within the `sample` folder.  
+python-droit can parse and use Droit Database Script files. If you don't want to create your own databases you can start with one of the default databases stored within the `sample` folder.  
 Let's parse a database:
 
 ```python
@@ -52,9 +52,9 @@ db.loadPlugins()
 db.parseScript("path/to/database.dda")
 ```
 
-The first thing we do in every bot that uses droit is creating a database object. After that we'll have to load plugins. They can optionally be loaded from a custom folder if you aren't using the default plugins. Plugins are input-sub-rules or output-sub-rules like `TEXT`, `SIMT` or `VAR`. You can easily create your own! However, let's start with the plugins that come with droit.
+The first thing we do with every bot that uses droit is creating a database object. After that we'll have to load the plugins. They can optionally be loaded from a custom folder if you aren't using the default plugins. Plugins are input-sub-rules or output-sub-rules like `TEXT`, `SIMT` or `VAR`. You can easily create your own! However, let's start with the plugins that come with droit by default.
 
-Now that we have parsed some rules we need some input from the user. Let's use the console:
+Now that we have parsed some rules we need some input from the user.
 ```python
 rawInput = input("Please enter some text: ")
 userinput = droit.models.DroitUserinput(rawInput)
@@ -76,7 +76,7 @@ If there are rules that meet all conditions we will use the first rule because d
 If you are writing a bot you will most likely use a loop to repeat asking for a user-input.
 
 ## Sessions
-As mentioned earlier droit supports multiple users if needed. This can be done using sessions.
+As mentioned earlier droit supports multiple users if needed. Therefore we will use sessions.
 ```python
 import droit
 
@@ -109,7 +109,7 @@ if(user):
    user.username = "new username"
    user.id = 12345
    user.userData["customProp"] = "some data" # userData stores a map that can be filled with custom user-data
-   db.sessions.setActive(user)
+   db.sessions.setActive(user) # overwrite active session with "user"
    db.sessions.saveSession() # save sessions to json file
 ```
 
